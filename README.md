@@ -4,30 +4,113 @@
 
 ## 快速开始
 
-### 安装
+### 1. 安装依赖
 
 ```bash
-# 使用 pnpm 安装依赖（自动生成 docs/INDEX.md）
+# 克隆仓库
+git clone <your-repo-url>
+cd observer-workflow
+
+# 使用 pnpm 安装依赖
 pnpm install
 
-# 手动生成文档索引
-pnpm run generate-index
-
-# 验证文档索引
-pnpm run validate-index
+# 构建所有包
+pnpm build
 ```
 
-### 测试
+### 2. 配置 Claude Code MCP
+
+**方法 1: 使用 CLI 命令添加（推荐）**
 
 ```bash
-# 运行测试（watch mode）
+# 添加 workflow-mcp 服务器（stdio 模式）
+claude mcp add --transport stdio workflow-mcp -- node $(pwd)/packages/mcp-server/dist/index.js
+```
+
+**方法 2: 手动编辑配置文件**
+
+配置文件位置：
+- **macOS**: `~/Library/Application Support/ClaudeCode/mcp.json`
+- **Windows**: `%APPDATA%\ClaudeCode\mcp.json`
+- **Linux**: `~/.config/claude-code/mcp.json`
+
+添加以下配置：
+
+```json
+{
+  "mcpServers": {
+    "workflow-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/observer-workflow/packages/mcp-server/dist/index.js"],
+      "env": {
+        "WORKFLOW_DB_PATH": "/absolute/path/to/observer-workflow/workflow.db"
+      }
+    }
+  }
+}
+```
+
+**重要**：
+- 将 `/absolute/path/to/observer-workflow` 替换为实际的项目路径
+- 确保已运行 `pnpm build` 构建项目
+- 重启 Claude Code 使配置生效
+
+**验证配置**：
+
+在 Claude Code 中询问：
+```
+Can you list all milestones using the list-milestones tool?
+```
+
+如果配置正确，Claude 会调用 MCP 工具返回里程碑列表。
+
+### 3. 启动 Dashboard（可选）
+
+Dashboard 提供 Web UI 可视化项目进度。
+
+```bash
+# 进入 dashboard 目录
+cd packages/dashboard
+
+# 开发模式启动（热重载）
+pnpm dev
+
+# 构建生产版本
+pnpm build
+
+# 预览生产版本
+pnpm preview
+```
+
+Dashboard 默认访问地址：`http://localhost:5173`
+
+**配置数据库路径**：
+
+Dashboard 默认从当前目录读取 `workflow.db`。如需自定义：
+
+```bash
+# 设置环境变量
+export VITE_DB_PATH=/path/to/your/workflow.db
+pnpm dev
+```
+
+### 4. 测试
+
+```bash
+# 运行所有测试
 pnpm test
 
-# 运行测试（单次）
-pnpm test:run
+# 运行测试（watch 模式）
+pnpm test:watch
 
-# 运行测试 UI
-pnpm test:ui
+# 运行特定包的测试
+pnpm -F mcp-server test
+pnpm -F dashboard test
+pnpm -F shared-types test
+
+# 类型检查
+pnpm typecheck
 ```
 
 ## 文档
