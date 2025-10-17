@@ -1,0 +1,162 @@
+/**
+ * MilestoneProgress component styles
+ */
+
+.milestone-progress-container {
+  padding: 20px;
+}
+
+.milestone-progress-container h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.milestone-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+}
+
+.milestone-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.milestone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.milestone-title {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.progress-badge {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.progress-badge.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.progress-badge.in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.progress-badge.pending {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+/* Radix UI Progress styles */
+.progress-root {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-indicator {
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+.progress-indicator.completed {
+  background: #22c55e;
+}
+
+.progress-indicator.in-progress {
+  background: #3b82f6;
+}
+
+.progress-indicator.pending {
+  background: #9ca3af;
+}
+
+.milestone-stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.milestone-description {
+  margin: 12px 0 0 0;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Loading and error states */
+.loading,
+.error,
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.error {
+  color: #dc2626;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .milestone-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .milestone-stats {
+    flex-wrap: wrap;
+  }
+}
